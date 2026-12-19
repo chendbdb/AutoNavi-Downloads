@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="桃子">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESP32-C3 三灯、74HC595 或五线直驱数码管及无源蜂鸣器接线。">
+  <title>ESP32-C3 接线图 · 高德信号灯 BLE 桥接</title>
+  <link rel="stylesheet" href="./docs.css?v=notice1">
+</head>
+<body>
+  <script src="./seller-notice.js?v=160"></script>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="./">高德信号灯 BLE 桥接</a>
+      <nav aria-label="文档目录">
+        <a href="#original">接线图</a>
+        <a href="#direct">五线直驱</a>
+        <a href="#display">显示规则</a>
+        <a href="./flash.html">网页烧录</a>
+        <a href="./broadcast.html">高德广播报文</a>
+      </nav>
+    </aside>
+    <main id="top">
+      <header class="hero">
+        <h1>ESP32-C3 接线图</h1>
+        <p>C3 v1.6.0 支持三只主灯、两种数码管和可选 GPIO3 无源蜂鸣器。</p>
+      </header>
+      <section id="original">
+        <h2>三灯与两位 74HC595</h2>
+        <pre class="sample" tabindex="0"><code>ESP32-C3                        外接器件
+GPIO0 ─── 330 Ω ──── 红 LED ─────┐
+GPIO1 ─── 330 Ω ──── 黄 LED ─────┤
+GPIO2 ─── 330 Ω ──── 绿 LED ─────┤
+GND   ──────────────────────────┴── GND   数码管
+5V    ───────────────────────────── VCC   数码管
+GPIO7 ───────────────────────────── SDI   数码管
+GPIO8 ───────────────────────────── SCLK  数码管
+GPIO9 ───────────────────────────── LOAD  数码管</code></pre>
+        <div class="table-wrap"><table>
+<thead><tr><th scope="col">ESP32-C3</th><th scope="col">接到</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPIO0</th><td>红灯阳极，串 330 Ω</td></tr>
+<tr><th scope="row">GPIO1</th><td>黄灯阳极，串 330 Ω</td></tr>
+<tr><th scope="row">GPIO2</th><td>绿灯阳极，串 330 Ω</td></tr>
+<tr><th scope="row">GPIO3</th><td>可选无源蜂鸣器驱动输入</td></tr>
+<tr><th scope="row">GPIO7</th><td>数码管 SDI</td></tr>
+<tr><th scope="row">GPIO8</th><td>数码管 SCLK</td></tr>
+<tr><th scope="row">GPIO9</th><td>数码管 LOAD</td></tr>
+<tr><th scope="row">5V</th><td>数码管 VCC，按已验证模块供电</td></tr>
+<tr><th scope="row">GND</th><td>数码管 GND 和三灯阴极</td></tr>
+</tbody></table></div>
+        <p>LED 阳极接电阻，阴极接地。用标有 SDI 的输入端。若使用独立 5 V 电源，电源负极须与 C3 共地。实测模块 VCC 用 5 V。换用其他 5 V 模块时，请确认其 SDI、SCLK、LOAD 兼容 C3 的 3.3 V 逻辑，必要时使用电平转换。</p>
+        <p>图中为默认共阴接法。使用共阳 LED 模块时，公共阳极接 3.3 V，各路阴极经限流电阻接对应 GPIO，再在转发 App 选择「接 3.3 V（共阳）」。</p>
+        <p>GPIO2、GPIO8 和 GPIO9 是启动配置脚。外接电路影响上电或进入下载模式时，先断开相关信号，再复位或进入下载模式。</p>
+      </section>
+      <section id="direct">
+        <h2>188 五线直驱数码管</h2>
+        <p>裸数码管需要限流。没有内置限流电阻时，GPIO5–9 的每根线各串 <strong>1 只 220 Ω</strong> 电阻，共 <strong>5 只</strong>。选 1/8 W 或 1/4 W，电阻无方向。</p>
+        <pre class="sample" tabindex="0"><code>ESP32-C3         188 数码管线号
+GPIO5 ── 220 Ω ── 5
+GPIO6 ── 220 Ω ── 6
+GPIO7 ── 220 Ω ── 7
+GPIO8 ── 220 Ω ── 8
+GPIO9 ── 220 Ω ── 9</code></pre>
+        <p>固件每次用一个高电平 GPIO 和一个低电平 GPIO 点亮一段，其余三根为高阻。电流经过两只电阻，合计 440 Ω。以红色段正向压降 1.8–2.2 V 举例，按 <code>I ≈ (3.3 V − Vf) ÷ 440 Ω</code> 估算，每段导通时约 2.5–3.4 mA。实际电流取决于段压降和 GPIO 输出电平；这是起始阻值和估算值。</p>
+        <p>手头只有 330 Ω 时，五根线可统一用 330 Ω，显示会偏暗。若模块已明确自带限流，按其规格接线。五根直驱线仅接图中的 GPIO，勿接 5 V 或 GND。App 亮度调整改变点亮时间，硬件串联电阻仍用于限制每次导通时的电流。</p>
+        <p>两种数码管共用 GPIO7–9，接线时只接其中一种。若外接模块影响启动，先断开显示模块再复位。</p>
+        <p>参考 <a href="https://www.microchip.com/en-us/about/media-center/blog/2023/using-pin-multiplexing-to-reduce-pin-usage-on-8-bit-mcus">Microchip 三态 GPIO 扫描说明</a> 和 <a href="https://documentation.espressif.com/ESP32-C3_Datasheet_en.pdf">ESP32-C3 数据手册</a>。</p>
+        <p>固件默认使用 74HC595。第一次配置直驱时，可先拔下显示模块，在转发 App 的「设备 → 数码管类型」选「五线直驱」，等设置同步后断电接屏。</p>
+      </section>
+      <section id="buzzer">
+        <h2>无源蜂鸣器</h2>
+        <p>GPIO3 输出 PWM。两脚电磁式蜂鸣器使用三极管或 MOSFET 驱动，并在线圈两端反向并联续流二极管。按器件额定电压供电，与 C3 共地。压电式蜂鸣器按器件规格选择驱动电路。</p>
+      </section>
+      <section id="display">
+        <h2>显示规则</h2>
+        <ul>
+          <li>等待连接时，红、黄、绿每 0.5 秒轮流亮。连接后收到灯态前，三灯和数码管熄灭。</li>
+          <li>巡航收到有效直行灯时，三灯和数码管同步使用直行灯态。直行缺失时使用报文代表灯。秒数本地递减，新广播到达时校正。</li>
+          <li>74HC595 显示 00–99 秒。五线直驱显示 00–199 秒，百位为固定的 1。超出显示范围或未收到有效秒数时显示 <code>--</code>。本地倒计时到零后显示 <code>00</code>，等下一条灯态。</li>
+          <li>连续 8 秒没有有效灯态或收到清除指令时，清空倒计时。USB 会话期间以有线控制为准，断线后约 6.5 秒释放控制。</li>
+        </ul>
+        <p>转发 App 的「设备」区域可调节数码管亮度和蜂鸣器音量，两项均为 0–100%。水平镜像适用于 74HC595。</p>
+        <p>串口检查使用 115200 波特率和换行结尾。例如发送 <code>TL1,1,R,18</code>，会点亮红灯并从 18 开始倒数。</p>
+      </section>
+      <footer><a href="./">返回首页</a><a href="./#author">作者 桃子 · 捐赠</a><a href="#top">返回顶部</a></footer>
+    </main>
+  </div>
+</body>
+</html>

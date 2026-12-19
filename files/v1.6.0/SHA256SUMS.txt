@@ -1,0 +1,4 @@
+0dafd0509875d5a4ab76d0297811715964c27c674f47b1d624b94e7dda55578f  AMap-BLE-Bridge-C3-v1.6.0.apk
+802d0d6b63d6c5d0259dcc2e956e8651ec7e244357f862a4070ca5edcabeba85  CodexLight-Windows-v1.6.0.zip
+1a30fa8a61aa8c8d8621f62ec3aadadbfe455b0fdd356610469f236bd2d6d291  esp32c3-v1.6.0.merged.bin
+0edc9ca9ece7900759c106634111214f28be5de7bd640d2ddb8d396aa3b81241  esp32c3-web-manifest.json

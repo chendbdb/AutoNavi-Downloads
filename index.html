@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高德车机信号灯转发 App、ESP32-C3 固件、接线与广播说明。">
+  <meta name="author" content="桃子">
+  <title>高德信号灯 BLE 桥接 · 下载与使用</title>
+  <link rel="stylesheet" href="./docs.css?v=notice1">
+</head>
+<body class="product-page">
+  <script src="./seller-notice.js?v=160"></script>
+  <header class="site-bar">
+    <div class="site-bar-inner">
+      <a class="brand" href="#top">高德信号灯 BLE 桥接</a>
+      <nav aria-label="网站导航">
+        <a href="#downloads">下载</a>
+        <a href="./flash.html">网页烧录</a>
+        <a href="#troubleshooting">图文教程</a>
+        <a href="#logic">车机逻辑</a>
+        <a href="./wiring.html">接线</a>
+        <a href="./broadcast.html">广播报文</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <header class="hero product-hero">
+      <div class="hero-copy">
+        <p class="version">转发 App v1.6.0 · C3 固件 v1.6.0</p>
+        <h1>高德车机红绿灯<br>倒计时同步到 C3</h1>
+        <p>在同一台 Android 设备安装高德车机版和转发 App，用蓝牙或 USB 数据线把前方路口的灯色与剩余时间同步到 ESP32-C3。</p>
+        <div class="actions">
+          <a class="button primary" href="#downloads">下载新版</a>
+          <a class="button" href="#troubleshooting">查看图文教程</a>
+        </div>
+        <p class="hero-byline">作者 <a href="#author">桃子</a></p>
+      </div>
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-top"><span>↑</span><span>直行信号</span></div>
+        <div class="preview-value">12</div>
+        <div class="preview-status"><i></i>绿灯</div>
+      </div>
+    </header>
+
+    <section id="downloads">
+      <h2>下载</h2>
+      <div class="downloads">
+        <article class="download" id="amap95">
+          <h3>Android 转发 App v1.6.0</h3>
+          <p>Android 8.0 及以上。搭配高德 9.5 原版。内置 C3 固件，支持蓝牙和 USB / Type-C 两种连接方式。</p>
+          <div class="actions">
+            <a class="button primary" href="./files/v1.6.0/AMap-BLE-Bridge-C3-v1.6.0.apk">本站下载</a>
+          </div>
+          <a class="text-link" href="https://www.amapauto.com/download">高德车机版官方下载</a>
+        </article>
+        <article class="download" id="c3">
+          <h3>ESP32-C3 v1.6.0 合并固件</h3>
+          <p>4 MiB，从 0x0 写入。适用于 GPIO0/1/2 三灯、两位 74HC595 或 GPIO5–9 五线直驱数码管，以及可选 GPIO3 无源蜂鸣器。</p>
+          <div class="actions">
+            <a class="button primary" href="./flash.html">网页烧录</a>
+            <a class="button" href="./files/v1.6.0/esp32c3-v1.6.0.merged.bin">下载固件</a>
+          </div>
+          <a class="text-link" href="./wiring.html">查看接线图</a>
+        </article>
+        <article class="download" id="windows">
+          <h3>Windows AI 信号灯 v1.6.0</h3>
+          <p>解压后双击 CodexLight.exe，扫描并连接信号灯。用红、黄、绿灯显示 AI 任务状态和用时，导航灯态优先。</p>
+          <div class="actions">
+            <a class="button primary" href="./files/v1.6.0/CodexLight-Windows-v1.6.0.zip">下载 Windows 版</a>
+          </div>
+        </article>
+        <article class="download" id="ota">
+          <h3>蓝牙升级指南</h3>
+          <p>旧设备先用 USB 烧录一次 v1.6.0。以后安装新版软件，连接 C3，手机点「固件烧录 → 蓝牙升级」，电脑点「蓝牙升级 C3」。</p>
+          <p>请停车后操作，一次只用一端升级。保持供电，等待校验和重启。蓝牙升级尚未完成实机验证。</p>
+        </article>
+      </div>
+      <p class="download-note"><a href="./files/v1.6.0/SHA256SUMS.txt">校验 APK、Windows 压缩包和固件的 SHA-256</a></p>
+      <p class="download-note"><strong>从旧官网版升级</strong> 新包名为 <code>com.t0tttt.amapblebridge</code>。旧版可能与新版并存，请先停止旧版桥接并关闭旧悬浮窗，再给新版授权和设置设备。</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>图文教程</h2>
+      <p>以下步骤适用于 <strong>高德车机 9.5 原版 + 转发 App</strong>。两款 App 装在同一台 Android 手机或车机上，使用时给 ESP32-C3 供电。</p>
+      <div class="guide-grid">
+        <article class="guide-step" id="flash">
+          <h3>1. 接线并烧录</h3>
+          <p>先按<a href="./wiring.html">接线图</a>连接三色主灯和数码管。用电脑和 USB 数据线时，可直接<a href="./flash.html">网页烧录</a>。用 Android 手机时，通过 OTG 连接 C3，在转发 App 首页底部点「固件烧录」。</p>
+          <ol>
+            <li>点「检测芯片」，按提示授权 USB 访问，确认识别为 ESP32-C3。</li>
+            <li>选择「USB 烧录或首次安装」，再选「内置 C3 v1.6.0」，点「开始烧录」，确认后等待写入和校验完成。导入自备文件时请选择 C3 合并镜像。</li>
+            <li>如无法进入下载模式，按住 BOOT，短按 RESET，再松开 BOOT 后重新检测。</li>
+          </ol>
+          <figure>
+            <a href="./files/v1.5.0/bridge-flasher.png"><img src="./files/v1.5.0/bridge-flasher.png" alt="固件烧录页，包含设备检测、内置镜像、合并镜像导入和烧录进度" width="900" height="1600" loading="lazy"></a>
+            <figcaption>固件烧录页 · 点图放大</figcaption>
+          </figure>
+        </article>
+        <article class="guide-step">
+          <h3>2. 连接并设置设备</h3>
+          <p>打开 App 默认自动扫描蓝牙，首次使用请允许附近设备权限。使用有线连接时，在「设置 → 连接方式」选择「USB / Type-C」，返回首页后允许 USB 访问。</p>
+          <ol>
+            <li>进入「设置」，按实物选择两位 74HC595 或 GPIO5–9 五线直驱数码管。188 裸数码管按接线图每线串 220 Ω。</li>
+            <li>按接线设置主灯公共端，调整亮度和蜂鸣器音量。连接兼容固件后，设置会同步到设备。</li>
+            <li>有线模式需要支持 USB Host / OTG 的数据口和数据线。拔线后回到首页重连。显示已连接后，点红、黄、绿或熄灭试灯。</li>
+          </ol>
+          <figure>
+            <a href="./files/v1.5.0/bridge-settings.png"><img src="./files/v1.5.0/bridge-settings.png" alt="转发 App 设置页的数码管类型、亮度、镜像、蜂鸣器音量和提示音选项" width="900" height="1600" loading="lazy"></a>
+            <figcaption>设备设置页 · 点图放大</figcaption>
+          </figure>
+        </article>
+        <article class="guide-step">
+          <h3>3. 打开车机版，开始导航</h3>
+          <p>桥接连接后，点首页的「打开高德地图车机版」，在高德里选目的地并开始导航。巡航模式可用时，也可在高德里进入巡航。</p>
+          <p>同时看地图和灯态时，先在转发 App 点「开启可拖动悬浮窗」并允许显示在其他应用上层，再切到高德。拖动调整位置，轻点进入全屏。</p>
+          <p>如果试灯正常但行驶时没有倒计时，回到首页点「查看广播诊断」，检查当前路口是否收到灯态。原版可发的报文取决于高德版本、模式和路口覆盖。</p>
+          <figure>
+            <a href="./files/v1.5.0/bridge-home.png"><img src="./files/v1.5.0/bridge-home.png" alt="转发 App 首页，显示高德车机版启动按钮、桥接控制、试灯、设置和固件烧录入口" width="900" height="1600" loading="lazy"></a>
+            <figcaption>转发 App 首页 · 点图放大</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="logic">
+      <h2>车机版使用逻辑</h2>
+      <ol class="signal-flow" aria-label="车机信号灯数据流程">
+        <li><strong>高德车机版</strong><span>导航或巡航 · 本机广播</span></li>
+        <li><strong>转发 App</strong><span>解析灯色、倒计时和方向</span></li>
+        <li><strong>ESP32-C3</strong><span>蓝牙或 USB · 驱动三灯与数码管</span></li>
+      </ol>
+      <div class="downloads">
+        <article class="download">
+          <h3>9.5 原版 + 独立转发</h3>
+          <p>高德负责导航和路口判定。桥接 App 在后台接收灯态，选择蓝牙或 USB 串口转发。点「停止」可暂停转发。</p>
+          <p>设备有灯态时，高德通过 <code>AUTONAVI_STANDARD_BROADCAST_SEND</code> 发出 <code>KEY_TYPE=60073</code>。已实测 9.5 原版的导航单灯报文，三方向巡航数组取决于车机版本和报文支持。</p>
+        </article>
+        <article class="download">
+          <h3>单灯、巡航灯组与硬件显示</h3>
+          <p>导航全屏左侧显示剩余秒数，右侧显示红黄绿灯。巡航时悬浮窗和全屏显示左转、直行、右转的灯态。实体主灯优先显示直行，缺少直行信号时显示有效代表灯。</p>
+          <p>车道方向来自单独的广播。混合车道分方向显示灯色，方向未知时不推测。实际数据取决于高德版本和路口覆盖。</p>
+        </article>
+      </div>
+      <a class="text-link release-link" href="./broadcast.html">查看广播字段与实测报文示例</a>
+    </section>
+
+    <section id="updates">
+      <h2>v1.6.0 版本更新</h2>
+      <p>Android 和 Windows 现在可通过蓝牙写入内置签名固件。C3 验证完成后切换启动分区。传输中断时，重新连接后从头升级。</p>
+      <p>以下为模拟广播示例。新版尚未完成实车验证。</p>
+      <div class="downloads">
+        <a href="./files/v1.5.0/bridge-nav.png"><img class="screen-demo" src="./files/v1.5.0/bridge-nav.png" width="1600" height="900" alt="导航全屏，秒数在左、红绿灯在右" loading="lazy"></a>
+        <a href="./files/v1.5.0/bridge-cruise.png"><img class="screen-demo" src="./files/v1.5.0/bridge-cruise.png" width="1600" height="900" alt="巡航全屏显示三个方向和四条车道的信号" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section id="author" aria-labelledby="author-title">
+      <h2 id="author-title">作者与捐赠</h2>
+      <p>项目作者 <strong>桃子</strong>。打开对应 App 扫码，或点击图片打开原图，保存后从相册扫码。</p>
+      <div class="author-grid">
+        <article class="author-card">
+          <h3>抖音</h3>
+          <p>抖音号 <strong>938017796</strong></p>
+          <a href="./files/author/douyin.jpg" aria-label="查看桃子的抖音二维码原图">
+            <img src="./files/author/douyin.jpg" alt="桃子的抖音个人主页二维码" width="984" height="1470" loading="lazy">
+          </a>
+        </article>
+        <article class="author-card">
+          <h3>支付宝捐赠</h3>
+          <p>支付宝「扫一扫」</p>
+          <a href="./files/author/alipay.jpg" aria-label="查看支付宝捐赠二维码原图">
+            <img src="./files/author/alipay.jpg" alt="桃子的支付宝捐赠收款二维码" width="1080" height="1621" loading="lazy">
+          </a>
+        </article>
+        <article class="author-card">
+          <h3>微信捐赠</h3>
+          <p>微信「扫一扫」</p>
+          <a href="./files/author/wechat-pay.jpg" aria-label="查看微信捐赠二维码原图">
+            <img src="./files/author/wechat-pay.jpg" alt="桃子的微信支付捐赠收款二维码" width="1118" height="1524" loading="lazy">
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <a href="#author">作者 桃子 · 捐赠</a>
+      <a href="./wiring.html">硬件接线</a>
+      <a href="./broadcast.html">高德广播</a>
+    </footer>
+  </main>
+</body>
+</html>
