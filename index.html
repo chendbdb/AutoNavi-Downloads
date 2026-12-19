@@ -7,6 +7,8 @@
   <meta name="author" content="桃子">
   <title>高德信号灯 BLE 桥接 · 下载与使用</title>
   <link rel="stylesheet" href="./docs.css?v=notice1">
+  <script defer src="./visits.js?v=1"></script>
+  <link rel="stylesheet" href="./visits.css?v=1">
 </head>
 <body class="product-page">
   <script src="./seller-notice.js?v=160"></script>
@@ -20,6 +22,7 @@
         <a href="#logic">车机逻辑</a>
         <a href="./wiring.html">接线</a>
         <a href="./broadcast.html">广播报文</a>
+        <a href="#visits">访问统计</a>
       </nav>
     </div>
   </header>
@@ -151,6 +154,25 @@
       <div class="downloads">
         <a href="./files/v1.5.0/bridge-nav.png"><img class="screen-demo" src="./files/v1.5.0/bridge-nav.png" width="1600" height="900" alt="导航全屏，秒数在左、红绿灯在右" loading="lazy"></a>
         <a href="./files/v1.5.0/bridge-cruise.png"><img class="screen-demo" src="./files/v1.5.0/bridge-cruise.png" width="1600" height="900" alt="巡航全屏显示三个方向和四条车道的信号" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section id="visits" aria-labelledby="visits-title">
+      <h2 id="visits-title">访问统计</h2>
+      <div class="visit-card">
+        <dl class="visit-summary">
+          <div><dt>累计浏览量</dt><dd id="visit-pv">—</dd></div>
+          <div><dt>累计访客数</dt><dd id="visit-uv">—</dd></div>
+          <div><dt>人均浏览页数</dt><dd id="visit-avg">—</dd></div>
+        </dl>
+        <div class="visit-heading">
+          <h3>页面浏览量</h3>
+          <button id="visit-refresh" type="button" hidden>刷新数据</button>
+        </div>
+        <ul id="visit-bars" aria-label="各页面累计浏览次数"></ul>
+        <p role="status" id="visit-status">正在读取统计数据…</p>
+        <noscript>开启 JavaScript 后可查看统计图。</noscript>
+        <p class="visit-note">自 2026 年 12 月 20 日起由 Vercount 统计。每次打开页面计一次，访客按浏览器标记估算。拦截统计请求可能导致漏计。</p>
       </div>
     </section>
 
