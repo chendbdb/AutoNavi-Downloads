@@ -4,7 +4,7 @@
   if (location.origin !== origin) return;
   const pages = [
     ['/', '首页'], ['/flash.html', '网页烧录'],
-    ['/wiring.html', '硬件接线'], ['/broadcast.html', '广播报文']
+    ['/wiring.html', '硬件接线'], ['/broadcast.html', '广播报文'], ['/led.html', 'LED 屏幕']
   ];
   const path = location.pathname === '/index.html' ? '/' : location.pathname;
   if (!pages.some(([url]) => url === path)) return;
