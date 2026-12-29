@@ -30,7 +30,7 @@
   <main id="top">
     <header class="hero product-hero">
       <div class="hero-copy">
-        <p class="version">转发 App v1.6.0 · C3 固件 v1.6.0</p>
+        <p class="version">转发 App v1.6.1 · C3 固件 v1.6.0</p>
         <h1>高德车机红绿灯<br>倒计时同步到 C3</h1>
         <p>在同一台 Android 设备安装高德车机版和转发 App，用蓝牙或 USB 数据线把前方路口的灯色与剩余时间同步到 ESP32-C3。</p>
         <div class="actions">
@@ -50,10 +50,11 @@
       <h2>下载</h2>
       <div class="downloads">
         <article class="download" id="amap95">
-          <h3>Android 转发 App v1.6.0</h3>
-          <p>Android 8.0 及以上。搭配高德 9.5 原版。内置 C3 固件，支持蓝牙和 USB / Type-C 两种连接方式。</p>
+          <h3>Android 转发 App v1.6.1</h3>
+          <p>最低支持 Android 4.1。4.1–4.2 需用 USB / OTG 转发，4.3 起可用 BLE，蓝牙升级需 Android 5.0 及以上。高德车机版需能在本机运行并发送灯态广播。</p>
           <div class="actions">
-            <a class="button primary" href="./files/v1.6.0/AMap-BLE-Bridge-C3-v1.6.0.apk">本站下载</a>
+            <a class="button primary" href="./files/v1.6.1/AMap-BLE-Bridge-C3-v1.6.1.apk">下载 APK</a>
+            <a class="button" href="./files/v1.6.0/AMap-BLE-Bridge-C3-v1.6.0.apk">旧版 v1.6.0</a>
           </div>
           <a class="text-link" href="https://www.amapauto.com/download">高德车机版官方下载</a>
         </article>
@@ -80,8 +81,8 @@
         </article>
       </div>
       <p class="download-note"><a href="./led.html">LED 屏幕应用下载</a> 点阵红绿灯与赛博鱼缸 · 支持圆屏和条屏</p>
-      <p class="download-note"><a href="./files/v1.6.0/SHA256SUMS.txt">校验 APK、Windows 压缩包和固件的 SHA-256</a></p>
-      <p class="download-note"><strong>从旧官网版升级</strong> 新包名为 <code>com.t0tttt.amapblebridge</code>。旧版可能与新版并存，请先停止旧版桥接并关闭旧悬浮窗，再给新版授权和设置设备。</p>
+      <p class="download-note">SHA-256 校验值 · <a href="./files/v1.6.1/SHA256SUMS.txt">转发 App v1.6.1</a> · <a href="./files/v1.6.0/SHA256SUMS.txt">v1.6.0 软件和固件</a></p>
+      <p class="download-note"><strong>安装前请注意</strong> v1.6.1 与官网 v1.6.0 包名相同、签名不同，无法直接覆盖安装。卸载会清除设置，请先记录原有配置，再卸载旧版转发 App、安装新版并重新授权。</p>
     </section>
 
     <section id="troubleshooting">
@@ -103,7 +104,7 @@
         </article>
         <article class="guide-step">
           <h3>2. 连接并设置设备</h3>
-          <p>打开 App 默认自动扫描蓝牙，首次使用请允许附近设备权限。使用有线连接时，在「设置 → 连接方式」选择「USB / Type-C」，返回首页后允许 USB 访问。</p>
+          <p>Android 4.1–4.2 默认使用 USB。Android 4.3 起默认自动扫描蓝牙，Android 6–11 请允许定位并开启系统定位，Android 12 起请允许附近设备权限。使用有线连接时，在「设置 → 连接方式」选择「USB / Type-C」，返回首页后允许 USB 访问。</p>
           <ol>
             <li>进入「设置」，按实物选择两位 74HC595 或 GPIO5–9 五线直驱数码管。188 裸数码管按接线图每线串 220 Ω。</li>
             <li>按接线设置主灯公共端，调整亮度和蜂鸣器音量。连接兼容固件后，设置会同步到设备。</li>
@@ -150,7 +151,10 @@
     </section>
 
     <section id="updates">
-      <h2>v1.6.0 版本更新</h2>
+      <h2>转发 App v1.6.1 更新</h2>
+      <p>新增 Android 4.1–7.1 兼容处理，调整旧系统的蓝牙扫描、通知、悬浮窗和倒计时显示。已使用 C3 v1.6.0 固件的设备无需重新烧录。</p>
+      <p>已在 Android 9 和 16 模拟器测试安装、模拟广播、全屏和悬浮窗。Android 4.1、Android 17 和实车 USB、蓝牙通信尚未验证。</p>
+      <h3>v1.6.0 蓝牙升级</h3>
       <p>Android 和 Windows 现在可通过蓝牙写入内置签名固件。C3 验证完成后切换启动分区。传输中断时，重新连接后从头升级。</p>
       <p>以下为模拟广播示例。新版尚未完成实车验证。</p>
       <div class="downloads">
