@@ -207,33 +207,3 @@ a:focus-visible, .sample:focus-visible { outline-color: #1756c6; }
 @media (max-width: 580px) {
   .author-grid { grid-template-columns: 1fr; }
 }
-
-/* Shared entry notice */
-.seller-notice {
-  width: min(34rem, 92vw);
-  max-height: 88vh;
-  max-height: 88dvh;
-  padding: clamp(1.1rem, 4vw, 1.8rem);
-  border: 0;
-  border-radius: 1rem;
-  color: var(--ink);
-  box-shadow: 0 16px 56px #09183138;
-  overscroll-behavior: contain;
-}
-.seller-notice::backdrop { background: rgb(10 22 42 / 62%); }
-html:has(.seller-notice[open]) { overflow: hidden; }
-.seller-notice h2 { font-size: clamp(1.15rem, 5vw, 1.5rem); }
-.seller-notice p { color: var(--muted); }
-.seller-notice strong { color: var(--ink); }
-.seller-notice button {
-  width: 100%;
-  padding: .7rem;
-  border: 0;
-  border-radius: .55rem;
-  background: var(--accent);
-  color: white;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.seller-notice button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
