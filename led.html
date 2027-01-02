@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LED 屏幕应用 · 点阵红绿灯与赛博鱼缸</title>
-  <meta name="description" content="预览并下载点阵红绿灯和赛博鱼缸 Android APK，通过蓝牙连接 iLEDColor 64×64 圆屏或 LOY 96×20 条屏。">
+  <meta name="description" content="预览并下载点阵红绿灯和赛博鱼缸 Android APK，通过蓝牙连接 iLEDColor 64×64 圆屏或 LOY 96×20 条屏、64×64 方屏。">
   <link rel="stylesheet" href="./docs.css?v=notice1">
   <link rel="stylesheet" href="./led.css">
   <script defer src="./visits.js?v=2"></script>
@@ -25,7 +25,7 @@
   <main id="top">
     <header class="intro">
       <h1>LED 屏幕应用</h1>
-      <p>用 Android 手机或车机直连蓝牙点阵屏。两款应用都支持 iLEDColor 64×64 圆屏和 LOY 96×20 条屏。</p>
+      <p>用 Android 手机或车机直连蓝牙点阵屏。两款应用都支持 iLEDColor 64×64 圆屏和 LOY 96×20 条屏、64×64 方屏。</p>
     </header>
     <div class="catalog">
       <article id="traffic">
@@ -39,10 +39,10 @@
           </div>
         </div>
         <div class="details">
-          <h2>点阵红绿灯 <small>v1.7.4</small></h2>
+          <h2>点阵红绿灯 <small>v1.8.0</small></h2>
           <p>接收高德车机版的灯态广播，显示路口灯色和剩余秒数。支持多车道独立倒计时、镜像显示和手动试灯。</p>
           <div class="actions">
-            <a class="button primary" href="./LED/LoyTraffic-1.7.4.apk" download>下载点阵红绿灯 APK</a>
+            <a class="button primary" href="./LED/LoyTraffic-1.8.0.apk" download>下载点阵红绿灯 APK</a>
             <a href="#signal-help">试灯说明</a>
           </div>
         </div>
@@ -59,22 +59,23 @@
           <button class="motion" hidden>暂停动画</button>
         </div>
         <div class="details">
-          <h2>赛博鱼缸 <small>v1.5</small></h2>
+          <h2>赛博鱼缸 <small>v1.6</small></h2>
           <p>在手机上领养、投喂像素宠物，把鱼缸或猫狗小院同步到外屏。圆屏可循环播放动画，也可以手动同步。</p>
           <div class="actions">
-            <a class="button primary" href="./LED/CyberTank-1.5.apk" download>下载赛博鱼缸 APK</a>
+            <a class="button primary" href="./LED/CyberTank-1.6.apk" download>下载赛博鱼缸 APK</a>
             <a href="#tank-help">同步说明</a>
           </div>
         </div>
       </article>
     </div>
-    <p class="note">以上为圆屏预览。两款 APK 均为 Android 8.0 及以上调试版，<a href="./LED/SHA256SUMS.txt">查看 SHA-256 校验值</a>。</p>
+    <p class="note">以上为圆屏预览。LOY PLAY 64×64 方屏适配为测试版，尚未完成实屏验证。两款 APK 均为 Android 8.0 及以上调试版，<a href="./LED/SHA256SUMS.txt">查看 SHA-256 校验值</a>。</p>
     <section id="connect">
       <h2>首次连接</h2>
       <ol>
         <li>给屏幕通电并打开手机蓝牙。退出 LOY PLAY 或 iLEDColor，同一块屏幕一次只连接一个应用。</li>
+        <li>使用 LOY PLAY 64×64 方屏时，点阵红绿灯请在设置中开启「LOY PLAY 64×64 方屏」。赛博鱼缸请在断开连接后点击首页 LOY PLAY 尺寸按钮，切换到 64×64 方屏。两款应用默认使用 96×20 条屏。</li>
         <li>在点阵红绿灯点「扫描设备」，或在赛博鱼缸点「扫描屏幕」。允许访问附近设备，Android 11 及以下还需允许定位并开启系统定位。</li>
-        <li>选中屏幕，应用会自动识别屏型。点「试灯」检查灯色，或在鱼缸里切换场景。圆屏上传时可能短暂出现下载图标。</li>
+        <li>选中屏幕后，应用会识别 LOY 或 iLEDColor。点「试灯」检查灯色，或在鱼缸里切换场景。圆屏上传时可能短暂出现下载图标。</li>
       </ol>
       <h3 id="signal-help">点阵红绿灯怎么试灯？</h3>
       <p>进入「试灯」，选择单灯或「多车道试灯」。连接高德车机版后，新的有效灯态会接管试灯。导航灯态仅供参考，请以路口实际信号为准。</p>
